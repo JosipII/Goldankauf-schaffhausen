@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { useLang } from '@/lib/lang-context'
+import AltgoldCalculator from './AltgoldCalculator'
 import styles from './GoldPriceTable.module.css'
 
 const KARATS = [
@@ -34,42 +35,52 @@ export default function GoldPriceTable({ initialPrice = null, initialUpdatedAt =
   }, [])
 
   return (
-    <section className={styles.section}>
-      <div className={styles.overline}>{t.tableLabel}</div>
-      <h2 className={styles.h2}>{t.tableH2}</h2>
-      {basePrice === null ? (
-        <p className={styles.loading}>— —</p>
-      ) : (
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>{t.tablePurity}</th>
-                <th>{t.tableCol1g}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {KARATS.map(({ key, fineness }) => {
-                const perG = basePrice * fineness
-                return (
-                  <tr key={key}>
-                    <td>{t[key]}</td>
-                    <td><span className={styles.currency}>CHF</span> {fmt(perG)}</td>
+    <section className={styles.section} id="preise">
+      <div className={styles.grid}>
+        <div className={styles.col}>
+          <div className={styles.overline}>{t.tableLabel}</div>
+          <h2 className={styles.h2}>{t.tableH2}</h2>
+          {basePrice === null ? (
+            <p className={styles.loading}>— —</p>
+          ) : (
+            <div className={styles.tableWrap}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>{t.tablePurity}</th>
+                    <th>{t.tableCol1g}</th>
                   </tr>
-                )
-              })}
-            </tbody>
-          </table>
-          {updatedAt && (
-            <p className={styles.updatedAt}>
-              {t.lastUpdated}: {new Date(updatedAt).toLocaleString(lang === 'de' ? 'de-CH' : 'en-GB', {
-                dateStyle: 'medium',
-                timeStyle: 'short',
-              })}
-            </p>
+                </thead>
+                <tbody>
+                  {KARATS.map(({ key, fineness }) => {
+                    const perG = basePrice * fineness
+                    return (
+                      <tr key={key}>
+                        <td>{t[key]}</td>
+                        <td><span className={styles.currency}>CHF</span> {fmt(perG)}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+              {updatedAt && (
+                <p className={styles.updatedAt}>
+                  {t.lastUpdated}: {new Date(updatedAt).toLocaleString(lang === 'de' ? 'de-CH' : 'en-GB', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  })}
+                </p>
+              )}
+            </div>
           )}
         </div>
-      )}
+
+        <div className={styles.col} id="altgold-rechner">
+          <div className={styles.overline}>{t.calcLabel}</div>
+          <h2 className={styles.h2}>{t.calcH2}</h2>
+          <AltgoldCalculator pricePerGram={basePrice} />
+        </div>
+      </div>
     </section>
   )
 }

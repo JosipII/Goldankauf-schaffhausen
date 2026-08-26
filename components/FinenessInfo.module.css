@@ -1,0 +1,282 @@
+/* ---------- Auslöser ---------- */
+
+.dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--gold-light);
+  border-radius: 50%;
+  background: var(--gold-pale);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+/* Klickfläche auf 30 × 30 px vergrössern, ohne das Layout zu verschieben */
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.dot:hover,
+.dot:focus-visible {
+  color: #fff;
+  border-color: var(--gold);
+  background: var(--gold);
+  outline: none;
+}
+
+.dot:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--gold);
+}
+
+/* ---------- Dialog ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(26, 23, 16, 0.55);
+  overflow-y: auto;
+  animation: overlayIn 0.18s ease;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(26, 23, 16, 0.22);
+  outline: none;
+  animation: dialogIn 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes dialogIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 40px 44px 26px;
+}
+
+.footer {
+  position: relative;
+  flex-shrink: 0;
+  padding: 18px 44px 26px;
+  border-top: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.footerFade {
+  border-top-color: var(--border-light);
+}
+
+/* signalisiert, dass oberhalb noch Inhalt scrollt */
+.footerFade::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 32px;
+  background: linear-gradient(to top, var(--surface), rgba(253, 250, 243, 0));
+  pointer-events: none;
+}
+
+.close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-right: 32px;
+}
+
+.body {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.body + .body {
+  margin-top: 14px;
+}
+
+/* ---------- Illustration ---------- */
+
+.figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0 18px;
+}
+
+.figureStamp {
+  font-family: 'DM Mono', monospace;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  fill: var(--text);
+}
+
+.figureStampSmall {
+  font-family: 'DM Mono', monospace;
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  fill: var(--text-muted);
+}
+
+/* ---------- Stempel-Liste ---------- */
+
+.stampsLabel {
+  margin: 22px 0 11px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.stamps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  list-style: none;
+  background: var(--border-light);
+  border: 1px solid var(--border-light);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.stamp {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg);
+}
+
+.stampNum {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.stampKarat {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+/* ---------- Hinweis + Aktion ---------- */
+
+.hint {
+  margin-top: 20px;
+  padding: 15px 17px;
+  background: var(--gold-pale);
+  border-left: 2px solid var(--gold);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.back {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: var(--gold);
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.back:hover,
+.back:focus-visible {
+  background: #a0830a;
+  outline: none;
+}
+
+@media (max-width: 560px) {
+  .overlay { padding: 12px; }
+  .dialog  { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .scroll  { padding: 34px 22px 20px; }
+  .footer  { padding: 14px 22px 20px; }
+  .close   { top: 10px; right: 10px; }
+  .stamps  { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .dialog { animation: none; }
+}
