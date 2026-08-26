@@ -233,18 +233,9 @@
   text-align: right;
 }
 
-.basis {
-  margin-top: 10px;
-  font-family: 'DM Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.02em;
-  color: var(--text-faint);
-  text-align: right;
-}
-
 .cta {
   display: block;
-  margin-top: 22px;
+  margin-top: 26px;
   padding: 15px;
   background: var(--gold);
   color: #fff;

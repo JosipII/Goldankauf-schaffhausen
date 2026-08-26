@@ -125,11 +125,6 @@ export default function AltgoldCalculator({ pricePerGram }: AltgoldCalculatorPro
           <span className={styles.totalName}>{t.calcTotal}</span>
           <span className={styles.totalValue}>{hasPrice ? `${fmt(total)} CHF` : '—'}</span>
         </div>
-        {hasPrice && (
-          <div className={styles.basis}>
-            {t.calcBasis} · {fmt(pricePerGram)} {t.calcBasisUnit}
-          </div>
-        )}
         <a className={styles.cta} href="#kontakt">{t.calcCta}</a>
       </div>
 
